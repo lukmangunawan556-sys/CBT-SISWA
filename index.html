@@ -1,0 +1,3036 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYKLLM CBT — Portal Siswa</title>
+  <style>
+      
+/* =========================================
+   1. VARIABEL WARNA
+========================================= */
+
+:root {
+  --blue: #2563eb;
+  --dark: #173a8a;
+  --soft: #eaf1fe;
+  --bg: #f4f6fa;
+  --line: #e2e7ef;
+  --text: #1b2640;
+  --muted: #64748b;
+  --green: #15803d;
+  --amber: #a16207;
+  --red: #c62828;
+}
+
+
+/* =========================================
+   2. RESET DAN DASAR
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+body.big {
+  font-size: 18px;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+
+/* =========================================
+   3. HEADER DAN NAVIGASI
+========================================= */
+
+.top {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.top > div {
+  max-width: 1080px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 11px 16px;
+}
+
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 800;
+  color: var(--dark);
+  margin-right: auto;
+}
+
+.brand small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex: none;
+}
+
+nav {
+  display: flex;
+  gap: 4px;
+}
+
+nav a {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+nav a.on {
+  background: var(--soft);
+  color: var(--blue);
+}
+
+
+/* =========================================
+   4. LAYOUT UTAMA
+========================================= */
+
+main {
+  max-width: 1080px;
+  margin: auto;
+  padding: 22px 16px 40px;
+}
+
+h1 {
+  font-size: 1.45em;
+}
+
+h2 {
+  font-size: 1.1em;
+  margin: 22px 0 12px;
+}
+
+h3 {
+  font-size: 1.02em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.hero {
+  background: linear-gradient(120deg, var(--blue), var(--dark));
+  color: #fff;
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.hero p {
+  opacity: .9;
+}
+
+
+/* =========================================
+   5. GRID DAN CARD
+========================================= */
+
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(290px, 100%), 1fr)
+  );
+}
+
+.grid.stats {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-top: 14px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 17px;
+  min-width: 0;
+}
+
+a.card {
+  text-decoration: none;
+  color: inherit;
+}
+
+a.card:hover {
+  border-color: var(--blue);
+}
+
+.stat b {
+  display: block;
+  font-size: 1.7em;
+  color: var(--blue);
+  line-height: 1.3;
+}
+
+
+/* =========================================
+   6. BARIS DAN IKON
+========================================= */
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.between {
+  justify-content: space-between;
+}
+
+.ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+
+/* =========================================
+   7. INFORMASI DAN BADGE
+========================================= */
+
+.meta {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.meta li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  font-size: .78em;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: #eef1f6;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.badge.green {
+  background: #dcfce7;
+  color: var(--green);
+}
+
+.badge.amber {
+  background: #fef3c7;
+  color: var(--amber);
+}
+
+.badge.blue {
+  background: var(--soft);
+  color: var(--blue);
+}
+
+.badge.red {
+  background: #fee2e2;
+  color: var(--red);
+}
+
+
+/* =========================================
+   8. TOMBOL
+========================================= */
+
+.btn {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 17px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.btn.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.btn.warn {
+  background: #fef3c7;
+  border-color: #e8c45a;
+}
+
+.btn.block {
+  width: 100%;
+}
+
+
+/* =========================================
+   9. FORM DAN LOGIN
+========================================= */
+
+.field {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 13px;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: .9em;
+}
+
+.field input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.error {
+  color: var(--red);
+  font-size: .9em;
+  margin-bottom: 10px;
+}
+
+.login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.login > div {
+  width: min(410px, 100%);
+  display: grid;
+  gap: 14px;
+}
+
+.login .brand {
+  justify-content: center;
+  margin: 0;
+}
+
+
+/* =========================================
+   10. PETUNJUK DAN NAVIGASI HALAMAN
+========================================= */
+
+details.card summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details p {
+  margin: 8px 0;
+}
+
+.back {
+  display: inline-block;
+  color: var(--blue);
+  text-decoration: none;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+ol.rules {
+  padding-left: 20px;
+  margin: 8px 0 16px;
+}
+
+ol.rules li {
+  margin-bottom: 6px;
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+
+/* =========================================
+   11. HEADER UJIAN
+========================================= */
+
+.exam-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.exam-top > div {
+  max-width: 1080px;
+  margin: auto;
+  padding: 10px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.exam-top h3 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exam-top .title {
+  min-width: 0;
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: 1.15em;
+  background: var(--soft);
+  color: var(--dark);
+  padding: 6px 13px;
+  border-radius: 10px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.timer.low {
+  background: #fee2e2;
+  color: var(--red);
+}
+
+
+/* =========================================
+   12. AREA PENGERJAAN UJIAN
+========================================= */
+
+.exam {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 16px;
+  align-items: start;
+}
+
+.qtext {
+  font-size: 1.08em;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+
+.qimg {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.option {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  border: 2px solid var(--line);
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 9px;
+  min-height: 54px;
+  overflow-wrap: anywhere;
+}
+
+.option b {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.option[aria-checked=true] {
+  border-color: var(--blue);
+  background: var(--soft);
+}
+
+.option[aria-checked=true] b {
+  background: var(--blue);
+  color: #fff;
+}
+
+
+/* =========================================
+   13. NOMOR SOAL DAN NAVIGASI UJIAN
+========================================= */
+
+.nums {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.num {
+  height: 42px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-weight: 700;
+}
+
+.num.done {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.num.flag {
+  background: #fbbf24;
+  border-color: #d99a06;
+  color: #3b2a00;
+}
+
+.num.now {
+  outline: 3px solid var(--dark);
+  outline-offset: 1px;
+}
+
+.legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: .82em;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 4px;
+  border: 1px solid var(--line);
+}
+
+.pnav {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+#mapBtn {
+  display: none;
+}
+
+
+/* =========================================
+   14. HASIL DAN PEMBAHASAN
+========================================= */
+
+.score {
+  font-size: 3.4em;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1.2;
+}
+
+.review {
+  margin-top: 12px;
+}
+
+.ans {
+  padding: 7px 11px;
+  border-radius: 8px;
+  margin-top: 5px;
+}
+
+.ans.key {
+  background: #dcfce7;
+}
+
+.ans.bad {
+  background: #fee2e2;
+}
+
+
+/* =========================================
+   15. KOMPONEN TAMBAHAN
+========================================= */
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+
+.frac > span:first-child {
+  border-bottom: 1px solid;
+}
+
+.frac > span {
+  padding: 0 4px;
+  line-height: 1.3;
+}
+
+.sqrt {
+  border-top: 1px solid;
+  padding: 0 2px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+}
+
+
+/* =========================================
+   16. MODAL DAN NOTIFIKASI
+========================================= */
+
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: #0f1d4599;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 40;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  width: min(440px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+
+.modal .row {
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+#toasts {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  top: 74px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--text);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+
+
+/* =========================================
+   17. AKSESIBILITAS
+========================================= */
+
+:focus-visible {
+  outline: 3px solid #93b4fd;
+  outline-offset: 1px;
+}
+
+
+/* =========================================
+   18. RESPONSIVE / MOBILE
+========================================= */
+
+@media (max-width: 800px) {
+
+  /* Navigasi bawah */
+  .top nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    justify-content: space-around;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    z-index: 15;
+  }
+
+  nav a {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11px;
+    padding: 5px 6px;
+  }
+
+  main {
+    padding-bottom: 100px;
+  }
+
+  /* Tampilan ujian */
+  .exam {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    display: none;
+  }
+
+  .side.open {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 75dvh;
+    overflow: auto;
+    z-index: 20;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -10px 40px #0004;
+  }
+
+  #mapBtn {
+    display: inline-flex;
+  }
+
+  main.exam-main {
+    padding-bottom: 150px;
+  }
+
+  /* Navigasi soal */
+  .pnav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    z-index: 12;
+  }
+
+  .pnav .btn {
+    padding: 6px;
+    font-size: .88em;
+  }
+}
+
+  </style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modals"></div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+      /* Router & event global */
+
+const NAV = [
+  ['beranda', 'Beranda', 'home'],
+  ['mapel', 'Mapel', 'book'],
+  ['ujian', 'Ujian', 'pack'],
+  ['profil', 'Profil', 'user']
+];
+
+function render() {
+  clearInterval(tick);
+  sync();
+
+  let [page, id] = location.hash.slice(2).split('/');
+  const u = me();
+
+  document.body.classList.toggle(
+    'big',
+    !!(u && jget(ACC, {})[u.id]?.big)
+  );
+
+  if (!u) {
+    if (page !== 'login') {
+      history.replaceState(null, '', '#/login');
+    }
+
+    return loginPage();
+  }
+
+  if (sweep(u)) {
+    toast('Ujian yang berakhir sudah dikirim otomatis.');
+  }
+
+  if (page === 'kerjakan') {
+    return examPage(u, id);
+  }
+
+  if (!P[page]) {
+    page = 'beranda';
+    history.replaceState(null, '', '#/beranda');
+  }
+
+  const active = page === 'petunjuk' ? 'ujian' : page;
+
+  $('#app').innerHTML = `
+    <header class="top">
+      <div>
+        <div class="brand">
+          <span class="logo">SY</span>
+          <span>
+            ${esc(DB.settings.namaSistem)}
+            <small>Portal Siswa</small>
+          </span>
+        </div>
+
+        <nav>
+          ${NAV.map(n => `
+            <a href="#/${n[0]}" class="${n[0] === active ? 'on' : ''}">
+              ${icon(n[2])}
+              ${n[1]}
+            </a>
+          `).join('')}
+        </nav>
+
+        <button class="btn" data-logout aria-label="Keluar">
+          ${icon('out')}
+        </button>
+      </div>
+    </header>
+
+    <main>
+      ${P[page](u, id)}
+    </main>
+  `;
+
+  if (page === 'profil') {
+    bindProfile(u);
+  }
+
+  document.title = `${
+    NAV.find(n => n[0] === active)?.[1]
+  } — ${DB.settings.namaSistem} Siswa`;
+}
+
+
+/* Event klik global */
+
+document.addEventListener('click', e => {
+  const t = e.target.closest(
+    '[data-logout], [data-filter], [data-start]'
+  );
+
+  if (!t) return;
+
+  if (t.dataset.filter) {
+    filter = t.dataset.filter;
+    render();
+  }
+
+  else if (t.dataset.start) {
+    if (!$('#agree').checked) {
+      return $('#se').textContent =
+        'Centang persetujuan peraturan terlebih dahulu.';
+    }
+
+    const u = me();
+
+    if (!u) return logout();
+
+    const m = startAttempt(
+      u,
+      t.dataset.start,
+      $('#tok')?.value || ''
+    );
+
+    if (m) {
+      return $('#se').textContent = m;
+    }
+
+    mapOpen = false;
+    location.hash = '#/kerjakan/' + t.dataset.start;
+  }
+
+  else {
+    modal(
+      'Keluar akun?',
+      '<p>Jika ada ujian berlangsung, waktu tetap berjalan.</p>',
+      'Keluar',
+      logout
+    );
+  }
+});
+
+
+/* Batas sesi tidak aktif (tidak diterapkan saat mengerjakan ujian) */
+
+let last = Date.now();
+
+['click', 'keydown', 'touchstart'].forEach(ev => {
+  addEventListener(ev, () => last = Date.now());
+});
+
+setInterval(() => {
+  if (
+    me() &&
+    !location.hash.startsWith('#/kerjakan') &&
+    Date.now() - last > DB.settings.timeout * 60000
+  ) {
+    closeModal();
+    logout();
+    toast('Sesi berakhir karena tidak aktif.');
+  }
+}, 15000);
+
+
+/* Event perubahan halaman */
+
+addEventListener('hashchange', () => {
+  closeModal();
+  render();
+  scrollTo(0, 0);
+});
+
+
+/* Sinkronisasi antar-tab */
+
+addEventListener('storage', e => {
+  if (e.key === KEY) {
+    render();
+  }
+});
+
+
+/* Jalankan aplikasi */
+
+render();
+
+  
+/* Login siswa (SIMULASI frontend — bukan autentikasi yang aman). */
+
+const DEMO_PASS = 'siswa123';
+
+const hash = s => {
+  let h = 2166136261;
+  for (const c of s) {
+    h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  }
+  return (h >>> 0).toString(36);
+};
+
+const checkPass = (u, p) => {
+  const a = jget(ACC, {})[u.id];
+  return a?.hash ? a.hash === hash(u.id + p) : p === DEMO_PASS;
+};
+
+const fails = {};
+
+function login(name, pass) {
+  sync();
+
+  const n = name.trim().toLowerCase();
+
+  if (!n || !pass) {
+    return 'Isi username/NIS dan kata sandi.';
+  }
+
+  const f = fails[n] || (fails[n] = { n: 0, until: 0 });
+
+  if (Date.now() < f.until) {
+    return `Terlalu banyak percobaan. Coba lagi dalam ${Math.ceil((f.until - Date.now()) / 1000)} detik.`;
+  }
+
+  const u = DB.students.find(s =>
+    s.nis === n || s.username.toLowerCase() === n
+  );
+
+  if (!u || !checkPass(u, pass)) {
+    if (++f.n >= DB.settings.batasLogin) {
+      f.n = 0;
+      f.until = Date.now() + 60000;
+    }
+
+    return 'Username/NIS atau kata sandi salah.';
+  }
+
+  if (u.status !== 'Aktif') {
+    return 'Akun nonaktif. Hubungi admin sekolah.';
+  }
+
+  delete fails[n];
+
+  jset(SES, { id: u.id }, sessionStorage);
+
+  return '';
+}
+
+function logout() {
+  try {
+    sessionStorage.removeItem(SES);
+  } catch (e) {}
+
+  history.replaceState(null, '', '#/login');
+  render();
+}
+
+function loginPage() {
+
+  $('#app').innerHTML = `
+    <div class="login">
+      <div>
+
+        <div class="brand">
+          <span class="logo">SY</span>
+          <span>
+            ${esc(DB.settings.namaSistem)}
+            <small>Portal Siswa</small>
+          </span>
+        </div>
+
+        <form class="card" id="lf" novalidate>
+
+          <h1>Masuk sebagai Siswa</h1>
+
+          <p class="muted" style="margin-bottom:16px">
+            Gunakan akun yang diberikan sekolah.
+          </p>
+
+          <div class="field">
+            <label for="u">Username atau NIS</label>
+            <input
+              id="u"
+              autocomplete="username"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="p">Kata sandi</label>
+            <input
+              id="p"
+              type="password"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="show">
+            Tampilkan kata sandi
+          </label>
+
+          <div
+            class="error"
+            id="le"
+            role="alert"
+            style="display:none"
+          ></div>
+
+          <button class="btn primary block" type="submit">
+            Masuk
+          </button>
+
+          <button
+            type="button"
+            class="btn block"
+            style="margin-top:8px"
+            id="forgot"
+          >
+            Lupa kata sandi?
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+  `;
+
+  // Tampilkan atau sembunyikan password
+  $('#show').onchange = e => {
+    $('#p').type = e.target.checked ? 'text' : 'password';
+  };
+
+  // Proses login siswa
+  $('#lf').onsubmit = e => {
+    e.preventDefault();
+
+    const error = $('#le');
+
+    const m = login(
+      $('#u').value,
+      $('#p').value
+    );
+
+    // Jika login gagal
+    if (m) {
+      error.textContent = '⚠️ ' + m;
+      error.style.display = 'block';
+      return;
+    }
+
+    // Jika login berhasil
+    error.textContent = '';
+    error.style.display = 'none';
+
+    location.hash = '#/beranda';
+    render();
+  };
+
+  // Fitur lupa password
+  $('#forgot').onclick = () => {
+    modal(
+      'Lupa kata sandi',
+      '<p>Hubungi admin atau wali kelas untuk mengatur ulang kata sandi.</p>'
+    );
+  };
+}
+
+  
+/* Data contoh. Ganti lapisan ini dengan pemanggilan API saat backend tersedia. */
+
+const KEY = 'sykllm-cbt-v1';
+
+function seed() {
+  const classes = [
+    'X-1',
+    'X-2',
+    'XI IPA 1',
+    'XI IPS 1',
+    'XII IPA 1'
+  ];
+
+  const names = [
+    'Ahmad Fauzan', 'Siti Nurhaliza', 'Budi Santoso',
+    'Dewi Lestari', 'Rizky Pratama', 'Nabila Putri',
+    'Fajar Nugroho', 'Intan Permata', 'Yoga Saputra',
+    'Aulia Rahma', 'Dimas Aditya', 'Citra Ayu',
+    'Bagas Wicaksono', 'Salsa Kirana', 'Hendra Wijaya',
+    'Maya Anggraini', 'Galih Ramadhan', 'Putri Wulandari',
+    'Arif Hidayat', 'Larasati Dewi'
+  ];
+
+  const students = names.map((n, i) => ({
+    id: 's' + (i + 1),
+    nama: n,
+    nis: String(2026001 + i),
+    kelas: classes[i % 5],
+    username: n.split(' ')[0].toLowerCase() + (i + 1),
+    status: i % 9 === 8 ? 'Nonaktif' : 'Aktif'
+  }));
+
+  const subjects = [
+    ['m1', 'MTK', 'Matematika', 'Bu Ratna S.'],
+    ['m2', 'BIN', 'Bahasa Indonesia', 'Pak Joko P.'],
+    ['m3', 'BIG', 'Bahasa Inggris', 'Ms. Anita'],
+    ['m4', 'FIS', 'Fisika', 'Pak Wahyu'],
+    ['m5', 'BIO', 'Biologi', 'Bu Sari']
+  ].map(a => ({
+    id: a[0],
+    kode: a[1],
+    nama: a[2],
+    guru: a[3]
+  }));
+
+  const raw = String.raw;
+
+  const bank = {
+    m1: [
+      [raw`Hasil dari $\frac{3}{4} + \frac{1}{8}$ adalah …`, '7/8', '4/12', '1/2', '5/8', '3/32', 0],
+      [raw`Jika $x^2 = 49$ dan x > 0, maka nilai x adalah …`, '5', '6', '7', '8', '9', 2],
+      [raw`Nilai dari $\sqrt{144} - 2^3$ adalah …`, '2', '4', '6', '8', '10', 1],
+      ['Penyelesaian 2x + 6 = 20 adalah …', '5', '6', '7', '8', '13', 2],
+      [raw`Luas lingkaran berjari-jari 7 cm ($\pi \approx \frac{22}{7}$) adalah …`, '44 cm²', '154 cm²', '49 cm²', '308 cm²', '22 cm²', 1],
+      ['Suku ke-10 barisan 3, 7, 11, … adalah …', '35', '37', '39', '41', '43', 2]
+    ],
+
+    m2: [
+      ['Gagasan utama paragraf deduktif terletak di …', 'awal paragraf', 'akhir paragraf', 'tengah paragraf', 'setiap kalimat', 'judul', 0],
+      ['Antonim kata "optimis" adalah …', 'yakin', 'pesimis', 'realistis', 'antusias', 'ragu', 1],
+      ['Penulisan kata baku yang benar adalah …', 'apotik', 'aktifitas', 'nasihat', 'resiko', 'ijin', 2],
+      ['Teks yang bertujuan meyakinkan pembaca disebut …', 'narasi', 'deskripsi', 'persuasi', 'prosedur', 'anekdot', 2]
+    ],
+
+    m3: [
+      ['She ___ to school every day.', 'go', 'goes', 'going', 'gone', 'went', 1],
+      ['The past tense of "buy" is …', 'buyed', 'boughted', 'bought', 'buys', 'buying', 2],
+      ['Choose the synonym of "happy".', 'sad', 'angry', 'glad', 'tired', 'bored', 2],
+      ['I have lived here ___ 2020.', 'for', 'since', 'from', 'at', 'in', 1]
+    ],
+
+    m4: [
+      ['Satuan SI untuk gaya adalah …', 'Joule', 'Watt', 'Newton', 'Pascal', 'Volt', 2],
+      ['Rumus kecepatan yang tepat adalah …', raw`$v = \frac{s}{t}$`, raw`$v = s \times t$`, raw`$v = \frac{t}{s}$`, '$v = s + t$', '$v = t^2$', 0],
+      ['Benda 2 kg dipercepat 3 m/s². Gayanya …', '1,5 N', '5 N', '6 N', '9 N', '12 N', 2],
+      ['Energi kinetik dirumuskan …', '$mgh$', raw`$\frac{1}{2}mv^2$`, '$mv$', raw`$F \times s$`, raw`$\frac{m}{v}$`, 1]
+    ],
+
+    m5: [
+      ['Organel tempat fotosintesis adalah …', 'mitokondria', 'ribosom', 'kloroplas', 'nukleus', 'lisosom', 2],
+      ['Pembawa oksigen dalam darah adalah …', 'leukosit', 'trombosit', 'hemoglobin', 'plasma', 'fibrin', 2],
+      ['Tingkatan takson tertinggi pada pilihan berikut adalah …', 'Genus', 'Famili', 'Ordo', 'Kingdom', 'Spesies', 3]
+    ]
+  };
+
+  const lv = ['Mudah', 'Sedang', 'Sulit'];
+  const questions = [];
+
+  Object.entries(bank).forEach(([m, l]) => {
+    l.forEach((r, i) => {
+      questions.push({
+        id: m + 'q' + i,
+        mapel: m,
+        teks: r[0],
+        opsi: r.slice(1, 6),
+        kunci: r[6],
+        bahasan: 'Jawaban yang tepat adalah ' + 'ABCDE'[r[6]] + ': ' + r[r[6] + 1] + '.',
+        level: lv[i % 3],
+        gambar: ''
+      });
+    });
+  });
+
+  const ids = (m, n) =>
+    questions
+      .filter(q => q.mapel === m)
+      .slice(0, n)
+      .map(q => q.id);
+
+  const P = (id, nama, mapel, n, durasi, tanggal, jam, status, token, kelas) => ({
+    id,
+    nama,
+    mapel,
+    soal: ids(mapel, n),
+    durasi,
+    nilai: 100,
+    kkm: 75,
+    tanggal,
+    jam,
+    status,
+    token,
+    kelas,
+    siswa: []
+  });
+
+  const packages = [
+    P('p1', 'PAS Matematika — Paket A', 'm1', 5, 180, '2026-12-05', '13:00', 'Aktif', 'MTK7QK', ['X-1', 'X-2']),
+    P('p2', 'PAS Matematika — Paket B', 'm1', 4, 90, '2026-12-08', '07:30', 'Terjadwal', 'MTB2XP', ['XI IPA 1']),
+    P('p3', 'PAS Bahasa Indonesia', 'm2', 4, 60, '2026-12-02', '07:30', 'Selesai', 'BIN4RT', ['X-1', 'X-2', 'XI IPS 1']),
+    P('p4', 'Ulangan Harian Bahasa Inggris', 'm3', 4, 45, '2026-12-01', '09:00', 'Selesai', '', ['XI IPA 1', 'XII IPA 1']),
+    P('p5', 'PAS Fisika', 'm4', 4, 75, '2026-12-09', '10:00', 'Draf', '', ['XII IPA 1'])
+  ];
+
+  const results = [];
+
+  packages
+    .filter(p => p.status === 'Selesai' || p.id === 'p1')
+    .forEach(p => {
+      students
+        .filter(s => p.kelas.includes(s.kelas) && s.status === 'Aktif')
+        .forEach((s, i) => {
+          const kunci = p.soal.map(
+            id => questions.find(q => q.id === id).kunci
+          );
+
+          const jawab = kunci.map((k, j) => {
+            const h = (i * 7 + j * 3 + p.id.charCodeAt(1)) % 10;
+            return h < 8 ? k : h === 9 ? null : (k + 1) % 5;
+          });
+
+          results.push({
+            id: p.id + s.id,
+            siswa: s.id,
+            paket: p.id,
+            tanggal: p.tanggal,
+            kunci,
+            soal: [...p.soal],
+            jawab
+          });
+        });
+    });
+
+  return {
+    students,
+    subjects,
+    questions,
+    packages,
+    results,
+    classes,
+
+    admin: {
+      nama: 'Administrator Sekolah',
+      email: 'admin@sykllm.sch.id',
+      jabatan: 'Super Admin',
+      telp: '0812-3456-7890',
+      passChanged: 'Belum pernah'
+    },
+
+    settings: {
+      namaSistem: 'SYKLLM CBT',
+      sekolah: 'Portal Administrator',
+      tahun: '2026/2027',
+      semester: 'Ganjil',
+      durasi: 90,
+      kkm: 75,
+      acakSoal: true,
+      acakOpsi: true,
+      tampilNilai: false,
+      tokenWajib: true,
+      sesiTunggal: true,
+      batasLogin: 5,
+      timeout: 30,
+      minPass: 8,
+      notifEmail: true,
+      bahasa: 'Indonesia'
+    },
+
+    notif: [
+      { t: 'Ujian PAS Matematika — Paket A berstatus Aktif', h: '#/jadwal', baca: false },
+      { t: 'Hasil PAS Bahasa Indonesia tersedia', h: '#/hasil', baca: false },
+      { t: 'Paket PAS Fisika masih berstatus Draf', h: '#/paket', baca: false }
+    ]
+  };
+}
+
+let DB;
+
+try {
+  DB = JSON.parse(localStorage.getItem(KEY));
+} catch (e) {}
+
+if (!DB) {
+  DB = seed();
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(DB));
+    return true;
+  } catch (e) {
+    toast('Penyimpanan browser penuh/tidak tersedia; perubahan hanya sementara.', true);
+    return false;
+  }
+}
+
+  
+/* Halaman pengerjaan ujian */
+
+let tick, mapOpen = false;
+
+const clock = ms => {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+
+  return [s / 3600 | 0, s % 3600 / 60 | 0, s % 60]
+    .map(n => String(n).padStart(2, '0'))
+    .join(':');
+};
+
+
+/* Fungsi pengiriman jawaban */
+
+function finish(u, id, auto) {
+  clearInterval(tick);
+  closeModal();
+
+  const r = submitAttempt(u, id);
+
+  if (!r) {
+    toast('Gagal mengirim. Coba lagi.');
+    return render();
+  }
+
+  toast(
+    auto
+      ? 'Ujian berakhir. Jawaban dikirim otomatis.'
+      : 'Jawaban berhasil dikirim.'
+  );
+
+  location.hash = '#/hasil/' + id;
+}
+
+
+/* Halaman utama pengerjaan ujian */
+
+function examPage(u, id) {
+  const a = getAtt(u, id);
+  const p = pkg(id);
+
+  if (!a || !p) {
+    location.replace('#/petunjuk/' + id);
+    return;
+  }
+
+  a.order = a.order.filter(i =>
+    DB.questions.some(q => q.id === i)
+  );
+
+  a.cur = Math.min(a.cur, a.order.length - 1);
+
+  const qid = a.order[a.cur];
+  const q = DB.questions.find(q => q.id === qid);
+  const n = a.order.length;
+
+  const done = a.order.filter(
+    i => a.jawab[i] != null
+  ).length;
+
+  const flags = a.order.filter(
+    i => a.tandai[i]
+  ).length;
+
+
+  /* Tampilan halaman ujian */
+
+  $('#app').innerHTML = `
+    <div class="exam-top">
+      <div>
+        <div class="title">
+          <h3>${esc(p.nama)}</h3>
+          <span class="muted">${done}/${n} dijawab</span>
+        </div>
+
+        <div class="timer" role="timer">
+          ${icon('clock')}
+          <span id="time"></span>
+        </div>
+      </div>
+    </div>
+
+    <main class="exam-main">
+      <div class="exam">
+
+        <section class="card">
+
+          <div class="row between">
+            <b>Soal ${a.cur + 1} dari ${n}</b>
+
+            <button class="btn" id="mapBtn">
+              ${icon('grid')}
+              Nomor soal
+            </button>
+          </div>
+
+          <div class="qtext">
+            ${math(q.teks)}
+          </div>
+
+          ${
+            q.gambar
+              ? `<img class="qimg" src="${esc(q.gambar)}" alt="Gambar soal">`
+              : ''
+          }
+
+          <div role="radiogroup" aria-label="Pilihan jawaban">
+            ${a.opsi[qid].map((o, i) => `
+              <button
+                class="option"
+                role="radio"
+                aria-checked="${a.jawab[qid] === o}"
+                data-ans="${o}"
+              >
+                <b>${'ABCDE'[i]}</b>
+                <span>${math(q.opsi[o])}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="row between">
+            <button
+              class="btn"
+              id="clear"
+              ${a.jawab[qid] == null ? 'disabled' : ''}
+            >
+              Hapus jawaban
+            </button>
+
+            <span class="muted">
+              ✓ Tersimpan otomatis di perangkat ini
+            </span>
+          </div>
+
+          <div class="pnav">
+
+            <button
+              class="btn"
+              id="prev"
+              ${a.cur ? '' : 'disabled'}
+            >
+              ${icon('left')}
+              Sebelumnya
+            </button>
+
+            <button
+              class="btn warn"
+              id="flag"
+              aria-pressed="${!!a.tandai[qid]}"
+            >
+              ${icon('flag')}
+              ${a.tandai[qid] ? 'Batal tandai' : 'Tandai'}
+            </button>
+
+            <button class="btn primary" id="next">
+              ${
+                a.cur < n - 1
+                  ? 'Selanjutnya' + icon('right')
+                  : 'Selesai'
+              }
+            </button>
+
+          </div>
+        </section>
+
+
+        
+
+        <aside class="card side ${mapOpen ? 'open' : ''}">
+
+          <div class="row between">
+            <h3>Navigasi soal</h3>
+
+            ${
+              mapOpen
+                ? '<button class="btn" id="mapClose">Tutup</button>'
+                : ''
+            }
+          </div>
+
+          <div class="nums">
+            ${a.order.map((i, x) => `
+              <button
+                class="num ${a.tandai[i] ? 'flag' : a.jawab[i] != null ? 'done' : ''} ${x === a.cur ? 'now' : ''}"
+                data-go="${x}"
+                aria-label="Soal ${x + 1}, ${a.jawab[i] != null ? 'sudah' : 'belum'} dijawab${a.tandai[i] ? ', ditandai' : ''}"
+              >
+                ${x + 1}
+                ${a.tandai[i] && a.jawab[i] != null ? '✓' : ''}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="legend">
+            <span>
+              <i style="background:var(--blue)"></i>
+              Dijawab ${done}
+            </span>
+
+            <span>
+              <i></i>
+              Belum ${n - done}
+            </span>
+
+            <span>
+              <i style="background:#fbbf24"></i>
+              Ditandai ${flags}
+            </span>
+          </div>
+
+          <button class="btn primary block" id="send">
+            Selesai & Kirim Ujian
+          </button>
+
+          <a
+            class="btn block"
+            style="margin-top:8px"
+            href="#/beranda"
+          >
+            Ke beranda (waktu tetap berjalan)
+          </a>
+
+        </aside>
+
+      </div>
+    </main>
+  `;
+
+
+  /* Pembaruan jawaban */
+
+  const upd = fn => {
+    if (Date.now() >= a.batas) {
+      return finish(u, id, true);
+    }
+
+    if (!getAtt(u, id)) {
+      return render();
+    }
+
+    fn();
+
+    if (!putAtt(u, id, a)) {
+      toast('Jawaban gagal disimpan! Panggil pengawas.');
+    }
+
+    examPage(u, id);
+  };
+
+
+  /* Navigasi soal */
+
+  const go = x => upd(() => {
+    a.cur = x;
+    mapOpen = false;
+    scrollTo(0, 0);
+  });
+
+
+  /* Konfirmasi pengiriman ujian */
+
+  const confirmSend = () => {
+    if (done < n) {
+      toast(
+        `Masih ada ${n - done} soal yang belum dijawab. Lengkapi semua jawaban terlebih dahulu.`,
+        true
+      );
+      return;
+    }
+
+    modal(
+      'Kirim ujian?',
+      `
+        <p>
+          Dijawab: <b>${done}</b> dari ${n}<br>
+          Belum dijawab: <b>${n - done}</b><br>
+          Ditandai: <b>${flags}</b>
+        </p>
+
+        <p>
+          Jawaban tidak dapat diubah setelah dikirim.
+        </p>
+      `,
+      'Ya, kirim',
+      () => finish(u, id)
+    );
+  };
+
+
+  /* Event pilihan jawaban */
+
+  $$('[data-ans]').forEach(b => {
+    b.onclick = () => upd(() => {
+      a.jawab[qid] = +b.dataset.ans;
+    });
+  });
+
+
+  /* Event navigasi nomor soal */
+
+  $$('[data-go]').forEach(b => {
+    b.onclick = () => go(+b.dataset.go);
+  });
+
+
+  /* Hapus jawaban */
+
+  $('#clear').onclick = () => upd(() => {
+    delete a.jawab[qid];
+  });
+
+
+  /* Tandai soal */
+
+  $('#flag').onclick = () => upd(() => {
+    a.tandai[qid] = !a.tandai[qid];
+  });
+
+
+  /* Tombol sebelumnya */
+
+  $('#prev').onclick = () => go(a.cur - 1);
+
+
+  /* Tombol selanjutnya dan selesai */
+
+  $('#next').onclick = () =>
+    a.cur < n - 1
+      ? go(a.cur + 1)
+      : confirmSend();
+
+
+  /* Tombol kirim ujian */
+
+  $('#send').onclick = confirmSend;
+
+
+  /* Buka navigasi soal */
+
+  $('#mapBtn').onclick = () => {
+    mapOpen = true;
+    examPage(u, id);
+  };
+
+
+  /* Tutup navigasi soal */
+
+  if (mapOpen) {
+    $('#mapClose').onclick = () => {
+      mapOpen = false;
+      examPage(u, id);
+    };
+  }
+
+
+  /* Timer ujian */
+
+  clearInterval(tick);
+
+  const t = () => {
+    const left = a.batas - Date.now();
+
+    $('#time').textContent = clock(left);
+
+    $('.timer').classList.toggle(
+      'low',
+      left < 300000
+    );
+
+    if (left <= 0) {
+      finish(u, id, true);
+    }
+  };
+
+  tick = setInterval(t, 500);
+  t();
+}
+
+  
+/* =========================================
+   PORTAL SISWA SYKLLM CBT
+   Beranda, Mapel, Ujian, Petunjuk, Profil
+   Tanpa fitur hasil ujian
+========================================= */
+
+
+/* Komponen umum */
+
+const badge = s =>
+  `<span class="badge ${s.c}">${s.t}</span>`;
+
+const empty = t =>
+  `<div class="card empty">${t}</div>`;
+
+const back = (h, t) =>
+  `<a class="back" href="#/${h}">‹ ${t}</a>`;
+
+
+/* Tombol aksi paket ujian */
+
+function action(p, u) {
+  const s = status(p, u);
+
+  if (s.k === 'open') {
+    return `
+      <a class="btn primary block" href="#/petunjuk/${p.id}">
+        Lihat petunjuk & mulai
+      </a>
+    `;
+  }
+
+  if (s.k === 'run') {
+    return `
+      <a class="btn primary block" href="#/kerjakan/${p.id}">
+        Lanjutkan ujian
+      </a>
+    `;
+  }
+
+  if (s.k === 'done' || s.k === 'missed') {
+    return `
+      <button class="btn block" disabled>
+        ${s.k === 'done' ? 'Ujian selesai' : 'Waktu ujian berakhir'}
+      </button>
+    `;
+  }
+
+  return `
+    <a class="btn block" href="#/petunjuk/${p.id}">
+      Lihat detail
+    </a>
+  `;
+}
+
+
+/* Kartu paket ujian */
+
+const pcard = (p, u) => `
+  <article class="card">
+    <div class="row between">
+      ${badge(status(p, u))}
+      <span class="muted">${esc(subj(p.mapel).nama)}</span>
+    </div>
+
+    <h3 style="margin-top:10px">
+      ${esc(p.nama)}
+    </h3>
+
+    <ul class="meta">
+      <li>${icon('list')}${p.soal.length} soal</li>
+      <li>${icon('clock')}${p.durasi} menit</li>
+      <li>
+        ${icon('cal')}
+        ${fdate(startAt(p))},
+        ${ftime(startAt(p))}–${ftime(endAt(p))}
+      </li>
+    </ul>
+
+    ${action(p, u)}
+  </article>
+`;
+
+
+/* Daftar kartu */
+
+const cards = (l, u, t) =>
+  l.length
+    ? `<div class="grid">${l.map(p => pcard(p, u)).join('')}</div>`
+    : empty(t);
+
+
+/* Daftar halaman */
+
+const P = {};
+
+
+/* =========================================
+   HALAMAN BERANDA
+========================================= */
+
+P.beranda = u => {
+  const all = myPackages(u);
+
+  const open = all.filter(p =>
+    ['open', 'run'].includes(status(p, u).k)
+  );
+
+  const selesai = all.filter(p =>
+    ['done', 'missed'].includes(status(p, u).k)
+  );
+
+  return `
+    <section class="hero">
+      <h1>Halo, ${esc(u.nama)}!</h1>
+
+      <p>
+        NIS ${esc(u.nis)} ·
+        Kelas ${esc(u.kelas)} ·
+        ${esc(DB.settings.tahun)}
+        ${esc(DB.settings.semester)}
+      </p>
+    </section>
+
+    <div class="grid stats">
+
+      <div class="card stat">
+        <b>${open.length}</b>
+        Ujian tersedia
+      </div>
+
+      <div class="card stat">
+        <b>${selesai.length}</b>
+        Ujian telah selesai
+      </div>
+
+    </div>
+
+    <h2>Ujian terbaru</h2>
+
+    ${cards(
+      [...open, ...all.filter(p => !open.includes(p))]
+        .slice(0, 3),
+      u,
+      'Belum ada ujian yang ditugaskan.'
+    )}
+  `;
+};
+
+
+/* =========================================
+   HALAMAN MATA PELAJARAN
+========================================= */
+
+P.mapel = (u, id) => {
+
+  if (id) {
+    const s = mySubjects(u).find(s => s.id === id);
+
+    if (!s) {
+      return back('mapel', 'Mata Pelajaran') +
+        empty('Mata pelajaran tidak tersedia.');
+    }
+
+    return (
+      back('mapel', 'Mata Pelajaran') +
+
+      `<h1>${esc(s.nama)}</h1>
+       <p class="muted" style="margin-bottom:16px">
+         Guru pengampu: ${esc(s.guru)}
+       </p>` +
+
+      cards(
+        myPackages(u).filter(p => p.mapel === id),
+        u,
+        'Belum ada paket.'
+      )
+    );
+  }
+
+  const l = mySubjects(u);
+
+  return `
+    <h1>Mata Pelajaran</h1>
+
+    <p class="muted" style="margin-bottom:16px">
+      Mata pelajaran dengan ujian untuk Anda.
+    </p>
+
+    ${
+      l.length
+        ? `
+          <div class="grid">
+            ${l.map(s => `
+              <a class="card row" href="#/mapel/${s.id}">
+                <span class="ico">${icon('book')}</span>
+
+                <span>
+                  <h3>${esc(s.nama)}</h3>
+
+                  <span class="muted">
+                    ${myPackages(u).filter(p => p.mapel === s.id).length}
+                    paket ujian · ${esc(s.guru)}
+                  </span>
+                </span>
+              </a>
+            `).join('')}
+          </div>
+        `
+        : empty('Belum ada mata pelajaran.')
+    }
+  `;
+};
+
+
+/* =========================================
+   FILTER PAKET UJIAN
+========================================= */
+
+let filter = 'all';
+
+
+/* =========================================
+   HALAMAN PAKET UJIAN
+========================================= */
+
+P.ujian = u => {
+
+  const F = [
+    ['all', 'Semua'],
+    ['open', 'Tersedia'],
+    ['wait', 'Belum dimulai'],
+    ['run', 'Sedang berlangsung'],
+    ['done', 'Selesai']
+  ];
+
+  const l = myPackages(u).filter(p => {
+    const k = status(p, u).k;
+
+    return filter === 'all' ||
+      k === filter ||
+      (filter === 'done' && k === 'missed');
+  });
+
+  return `
+    <h1>Paket Ujian</h1>
+
+    <div class="row" style="margin:14px 0">
+      ${F.map(f => `
+        <button
+          class="btn ${f[0] === filter ? 'primary' : ''}"
+          data-filter="${f[0]}"
+        >
+          ${f[1]}
+        </button>
+      `).join('')}
+    </div>
+
+    ${cards(
+      l,
+      u,
+      'Tidak ada ujian pada kategori ini.'
+    )}
+  `;
+};
+
+
+/* =========================================
+   HALAMAN PETUNJUK UJIAN
+========================================= */
+
+P.petunjuk = (u, id) => {
+
+  const p = pkg(id);
+
+  if (!p || !assigned(p, u)) {
+    return back('ujian', 'Paket Ujian') +
+      empty('Ujian tidak tersedia untuk akun ini.');
+  }
+
+  const s = status(p, u);
+
+  return `
+    ${back('mapel/' + p.mapel, esc(subj(p.mapel).nama))}
+
+    <div class="card">
+
+      ${badge(s)}
+
+      <h1 style="margin-top:8px">
+        ${esc(p.nama)}
+      </h1>
+
+      <ul class="meta">
+        <li>${icon('book')}${esc(subj(p.mapel).nama)}</li>
+        <li>${icon('list')}${p.soal.length} soal pilihan ganda</li>
+        <li>${icon('clock')}${p.durasi} menit</li>
+        <li>
+          ${icon('cal')}
+          ${fdate(startAt(p))},
+          ${ftime(startAt(p))}–${ftime(endAt(p))}
+        </li>
+      </ul>
+
+      <h2>Peraturan ujian</h2>
+
+      <ol class="rules">
+
+        <li>Kerjakan sendiri dengan jujur.</li>
+
+        <li>
+          Waktu berjalan sejak tombol mulai ditekan
+          dan tidak dapat dijeda.
+          Ujian berakhir pukul ${ftime(endAt(p))},
+          sehingga terlambat mulai mengurangi waktu.
+        </li>
+
+        <li>
+          Jawaban tersimpan otomatis di perangkat ini.
+          Lanjutkan di browser yang sama jika halaman tertutup.
+        </li>
+
+        <li>
+          Jawaban dikirim otomatis saat waktu habis;
+          jika halaman tertutup, dikirim saat portal dibuka lagi.
+        </li>
+
+        <li>
+          Setelah dikirim, jawaban tidak dapat diubah.
+        </li>
+
+      </ol>
+
+      ${
+        s.k === 'open'
+          ? `
+            ${
+              p.token
+                ? `
+                  <div class="field">
+                    <label for="tok">Token ujian (dari pengawas)</label>
+
+                    <input
+                      id="tok"
+                      maxlength="8"
+                      autocomplete="off"
+                    >
+                  </div>
+                `
+                : ''
+            }
+
+            <label class="check">
+              <input type="checkbox" id="agree">
+              Saya sudah membaca dan menyetujui peraturan.
+            </label>
+
+            <div class="error" id="se" role="alert"></div>
+
+            <button
+              class="btn primary block"
+              data-start="${p.id}"
+            >
+              Mulai Ujian
+            </button>
+          `
+          : s.k === 'run'
+            ? `
+              <a class="btn primary block"
+                 href="#/kerjakan/${p.id}">
+                Lanjutkan ujian
+              </a>
+            `
+            : `
+              <p class="muted">
+                ${
+                  s.k === 'wait'
+                    ? 'Tombol mulai muncul saat jadwal tiba dan ujian diaktifkan admin.'
+                    : 'Ujian sudah berakhir atau telah diselesaikan.'
+                }
+              </p>
+            `
+      }
+
+    </div>
+  `;
+};
+
+
+/* =========================================
+   HALAMAN PROFIL SISWA
+========================================= */
+
+P.profil = u => `
+
+  <h1>Profil Siswa</h1>
+
+  <div class="grid" style="margin-top:16px">
+
+    <div class="card">
+
+      <div class="row">
+        <span class="ico">${icon('user')}</span>
+        <h3>${esc(u.nama)}</h3>
+      </div>
+
+      <ul class="meta">
+        <li>NIS: <b>${esc(u.nis)}</b></li>
+        <li>Kelas: <b>${esc(u.kelas)}</b></li>
+        <li>Username: <b>${esc(u.username)}</b></li>
+        <li>Status akun: <b>${esc(u.status)}</b></li>
+      </ul>
+
+      <p class="muted">
+        Perubahan data diri dilakukan oleh admin sekolah.
+      </p>
+
+      <h2>Pengaturan akun</h2>
+
+      <label class="check">
+        <input
+          type="checkbox"
+          id="bigText"
+          ${jget(ACC, {})[u.id]?.big ? 'checked' : ''}
+        >
+        Perbesar ukuran teks
+      </label>
+
+      <button class="btn block" data-logout>
+        ${icon('out')}
+        Keluar dari akun
+      </button>
+
+    </div>
+
+
+    /* Form ganti kata sandi */
+
+    <form class="card" id="pw" novalidate>
+
+      <h3 style="margin-bottom:12px">
+        Ganti kata sandi
+      </h3>
+
+      ${[
+        ['old', 'Kata sandi saat ini'],
+        ['new', 'Kata sandi baru'],
+        ['re', 'Ulangi kata sandi baru']
+      ].map(f => `
+        <div class="field">
+          <label for="${f[0]}">${f[1]}</label>
+          <input type="password" id="${f[0]}">
+        </div>
+      `).join('')}
+
+      <div class="error" id="pe" role="alert"></div>
+
+      <button class="btn primary block">
+        Simpan kata sandi
+      </button>
+
+      <p class="muted" style="margin-top:8px">
+        Mode demo: berlaku hanya di browser ini.
+      </p>
+
+    </form>
+
+  </div>
+`;
+
+
+/* =========================================
+   EVENT PROFIL SISWA
+========================================= */
+
+function bindProfile(u) {
+
+  const save = v => {
+    const a = jget(ACC, {});
+
+    a[u.id] = {
+      ...a[u.id],
+      ...v
+    };
+
+    return jset(ACC, a);
+  };
+
+
+  /* Pengaturan ukuran teks */
+
+  $('#bigText').onchange = e => {
+
+    save({
+      big: e.target.checked
+    });
+
+    render();
+  };
+
+
+  /* Proses ganti kata sandi */
+
+  $('#pw').onsubmit = e => {
+
+    e.preventDefault();
+
+    const o = $('#old').value;
+    const n = $('#new').value;
+    const r = $('#re').value;
+
+    const min = DB.settings.minPass;
+
+    const m =
+      !checkPass(u, o)
+        ? 'Kata sandi saat ini salah.'
+
+        : n.length < min ||
+          !/[a-z]/i.test(n) ||
+          !/\d/.test(n)
+          ? `Kata sandi baru minimal ${min} karakter, berisi huruf dan angka.`
+
+        : n === o
+          ? 'Kata sandi baru harus berbeda.'
+
+        : n !== r
+          ? 'Pengulangan tidak sama.'
+
+        : '';
+
+    $('#pe').textContent = m;
+
+    if (!m) {
+
+      if (!save({
+        hash: hash(u.id + n)
+      })) {
+        return $('#pe').textContent =
+          'Gagal menyimpan.';
+      }
+
+      e.target.reset();
+
+      toast('Kata sandi diperbarui.');
+    }
+  };
+}
+
+  
+/* ============================================
+   SYKLLM CBT - STUDENT DATA LAYER
+   Pengelolaan data dan sesi siswa
+   ============================================ */
+
+
+/* ============================================
+   1. KONFIGURASI PENYIMPANAN
+   ============================================ */
+
+const ATT = 'sykllm-siswa-attempts';
+const ACC = 'sykllm-siswa-accounts';
+const SES = 'sykllm-siswa-session';
+
+
+/* ============================================
+   2. FUNGSI PENYIMPANAN JSON
+   ============================================ */
+
+const jget = (key, fallback, storage = localStorage) => {
+  try {
+    return JSON.parse(storage.getItem(key)) ?? fallback;
+  } catch (error) {
+    return fallback;
+  }
+};
+
+const jset = (key, value, storage = localStorage) => {
+  try {
+    storage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    return false;
+  }
+};
+
+
+/* ============================================
+   3. SINKRONISASI DATABASE
+   ============================================ */
+
+// Inisialisasi database jika belum tersedia.
+if (!jget(KEY, null)) {
+  jset(KEY, DB);
+}
+
+// Memuat database terbaru.
+const sync = () => {
+  DB = jget(KEY, DB);
+};
+
+
+/* ============================================
+   4. DATA AKUN SISWA
+   ============================================ */
+
+// Mengambil akun siswa yang sedang login.
+const me = () => {
+  const session = jget(SES, null, sessionStorage);
+
+  if (!session) return null;
+
+  return DB.students.find(student =>
+    student.id === session.id &&
+    student.status === 'Aktif'
+  ) || null;
+};
+
+
+/* ============================================
+   5. DATA MATA PELAJARAN
+   ============================================ */
+
+// Mengambil informasi mata pelajaran.
+const subj = id =>
+  DB.subjects.find(subject => subject.id === id) || {
+    nama: '-',
+    kode: '-',
+    guru: '-'
+  };
+
+
+/* ============================================
+   6. DATA PAKET UJIAN
+   ============================================ */
+
+// Memeriksa apakah paket ditugaskan kepada siswa.
+const assigned = (p, u) =>
+  p.status !== 'Draf' &&
+  (
+    p.kelas.includes(u.kelas) ||
+    p.siswa.includes(u.id)
+  );
+
+// Mengambil paket ujian milik siswa.
+const myPackages = u =>
+  DB.packages
+    .filter(p => assigned(p, u))
+    .sort((a, b) =>
+      (b.tanggal + b.jam).localeCompare(
+        a.tanggal + a.jam
+      )
+    );
+
+// Mengambil mata pelajaran yang memiliki paket ujian.
+const mySubjects = u =>
+  DB.subjects.filter(subject =>
+    myPackages(u).some(p =>
+      p.mapel === subject.id
+    )
+  );
+
+// Mengambil paket berdasarkan ID.
+const pkg = id =>
+  DB.packages.find(p => p.id === id);
+
+
+/* ============================================
+   7. WAKTU UJIAN
+   ============================================ */
+
+// Waktu mulai ujian.
+const startAt = p =>
+  new Date(`${p.tanggal}T${p.jam}`).getTime();
+
+// Waktu berakhir ujian.
+const endAt = p =>
+  startAt(p) + p.durasi * 60000;
+
+// Memeriksa apakah ujian sudah berakhir.
+const closed = p =>
+  p.status === 'Selesai' ||
+  Date.now() >= endAt(p);
+
+
+/* ============================================
+   8. PENYIMPANAN SESI PENGERJAAN
+   ============================================ */
+
+// Membuat identitas sesi pengerjaan.
+const attKey = (u, p) =>
+  `${u.id}:${p}`;
+
+// Mengambil sesi pengerjaan.
+const getAtt = (u, p) =>
+  jget(ATT, {})[attKey(u, p)] || null;
+
+// Menyimpan atau menghapus sesi pengerjaan.
+function putAtt(u, p, attempt) {
+  const all = jget(ATT, {});
+  const key = attKey(u, p);
+
+  if (attempt) {
+    all[key] = attempt;
+  } else {
+    delete all[key];
+  }
+
+  return jset(ATT, all);
+}
+
+
+/* ============================================
+   9. STATUS PAKET UJIAN
+   ============================================ */
+
+function status(p, u) {
+
+  // Ujian sudah dikirim.
+  if (
+    DB.results.some(r =>
+      r.siswa === u.id &&
+      r.paket === p.id
+    )
+  ) {
+    return {
+      k: 'done',
+      t: 'Selesai',
+      c: ''
+    };
+  }
+
+  // Ujian sedang dikerjakan.
+  if (getAtt(u, p.id)) {
+    return {
+      k: 'run',
+      t: 'Sedang berlangsung',
+      c: 'amber'
+    };
+  }
+
+  // Jadwal ujian sudah berakhir.
+  if (closed(p)) {
+    return {
+      k: 'missed',
+      t: 'Selesai · tidak diikuti',
+      c: 'red'
+    };
+  }
+
+  // Ujian belum aktif atau belum dimulai.
+  if (
+    p.status !== 'Aktif' ||
+    Date.now() < startAt(p)
+  ) {
+    return {
+      k: 'wait',
+      t: 'Belum dimulai',
+      c: 'blue'
+    };
+  }
+
+  // Ujian tersedia.
+  return {
+    k: 'open',
+    t: 'Tersedia',
+    c: 'green'
+  };
+}
+
+
+/* ============================================
+   10. PENGACAKAN SOAL
+   ============================================ */
+
+// Mengacak urutan elemen.
+const shuffle = array => {
+  const result = [...array];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.random() * (i + 1) | 0;
+
+    [result[i], result[j]] =
+      [result[j], result[i]];
+  }
+
+  return result;
+};
+
+
+/* ============================================
+   11. MEMULAI UJIAN
+   ============================================ */
+
+function startAttempt(u, id, token) {
+
+  sync();
+
+  const p = pkg(id);
+
+  // Validasi paket.
+  if (!p || !assigned(p, u)) {
+    return 'Ujian tidak tersedia untuk akun ini.';
+  }
+
+  // Validasi status ujian.
+  if (status(p, u).k !== 'open') {
+    return 'Ujian tidak dapat dimulai saat ini.';
+  }
+
+  // Validasi token.
+  if (
+    p.token &&
+    (token || '').trim().toUpperCase() !== p.token
+  ) {
+    return 'Token ujian salah.';
+  }
+
+  // Memeriksa ketersediaan soal.
+  const ids = p.soal.filter(id =>
+    DB.questions.some(q => q.id === id)
+  );
+
+  if (!ids.length) {
+    return 'Paket ini belum memiliki soal.';
+  }
+
+  // Pengaturan pengacakan.
+  const order = DB.settings.acakSoal
+    ? shuffle(ids)
+    : [...ids];
+
+  const opsi = {};
+  const kunci = {};
+
+  order.forEach(id => {
+    const q = DB.questions.find(q => q.id === id);
+
+    opsi[id] = DB.settings.acakOpsi
+      ? shuffle([0, 1, 2, 3, 4])
+      : [0, 1, 2, 3, 4];
+
+    kunci[id] = q.kunci;
+  });
+
+  // Membuat waktu pengerjaan.
+  const now = Date.now();
+
+  const attempt = {
+    asli: ids,
+    order,
+    opsi,
+    kunci,
+    jawab: {},
+    tandai: {},
+    cur: 0,
+    mulai: now,
+    batas: Math.min(
+      now + p.durasi * 60000,
+      endAt(p)
+    )
+  };
+
+  // Menyimpan sesi.
+  if (!putAtt(u, id, attempt)) {
+    return 'Browser tidak dapat menyimpan jawaban. Matikan mode privat lalu coba lagi.';
+  }
+
+  return '';
+}
+
+
+/* ============================================
+   12. MENGIRIM JAWABAN UJIAN
+   ============================================ */
+
+function submitAttempt(u, id) {
+
+  sync();
+
+  const attempt = getAtt(u, id);
+  const p = pkg(id);
+
+  if (!attempt || !p) {
+    return null;
+  }
+
+  // Memeriksa apakah hasil sudah pernah dikirim.
+  let result = DB.results.find(r =>
+    r.siswa === u.id &&
+    r.paket === id
+  );
+
+  if (!result) {
+
+    const date = new Date(
+      attempt.mulai -
+      new Date().getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10);
+
+    // Format hasil kompatibel dengan portal admin.
+    result = {
+      id: id + u.id,
+      siswa: u.id,
+      paket: id,
+      tanggal: date,
+
+      soal: attempt.asli,
+
+      kunci: attempt.asli.map(questionId =>
+        attempt.kunci[questionId]
+      ),
+
+      jawab: attempt.asli.map(questionId =>
+        attempt.jawab[questionId] ?? null
+      ),
+
+      selesai: Date.now()
+    };
+
+    DB.results.push(result);
+
+    // Menyimpan database.
+    if (!jset(KEY, DB)) {
+      DB.results.pop();
+      return null;
+    }
+  }
+
+  // Menghapus sesi setelah pengiriman berhasil.
+  if (!putAtt(u, id, null)) {
+    return null;
+  }
+
+  return result;
+}
+
+
+/* ============================================
+   13. PENGIRIMAN OTOMATIS
+   ============================================ */
+
+function sweep(u) {
+
+  let count = 0;
+
+  const attempts = jget(ATT, {});
+
+  Object.entries(attempts).forEach(([key, attempt]) => {
+
+    const [studentId, packageId] = key.split(':');
+
+    // Hanya memproses sesi siswa yang login.
+    if (studentId !== u.id) return;
+
+    const p = pkg(packageId);
+
+    // Menghapus sesi jika paket sudah tidak tersedia.
+    if (!p) {
+      putAtt(u, packageId, null);
+      return;
+    }
+
+    // Mengirim otomatis ketika waktu habis.
+    if (
+      Date.now() >= attempt.batas ||
+      p.status !== 'Aktif'
+    ) {
+      if (submitAttempt(u, packageId)) {
+        count++;
+      }
+    }
+
+  });
+
+  return count;
+}
+
+
+/* ============================================
+   14. PERHITUNGAN NILAI INTERNAL
+   Digunakan untuk kebutuhan pengelolaan admin.
+   Tidak ditampilkan pada portal siswa.
+   ============================================ */
+
+function score(r) {
+
+  const p = pkg(r.paket);
+
+  if (!p) return null;
+
+  let benar = 0;
+  let salah = 0;
+  let kosong = 0;
+
+  r.soal.forEach((_, index) => {
+
+    if (r.jawab[index] == null) {
+      kosong++;
+    }
+
+    else if (r.jawab[index] === r.kunci[index]) {
+      benar++;
+    }
+
+    else {
+      salah++;
+    }
+
+  });
+
+  const nilai = Math.round(
+    benar / (r.soal.length || 1) * p.nilai * 10
+  ) / 10;
+
+  return {
+    benar,
+    salah,
+    kosong,
+    dijawab: benar + salah,
+    nilai,
+    lulus: nilai >= p.kkm
+  };
+}
+
+  
+/* =========================================
+   KOMPONEN TAMPILAN BERSAMA
+========================================= */
+
+/* Mengambil elemen HTML */
+const $ = (selector, element = document) =>
+  element.querySelector(selector);
+
+const $$ = (selector, element = document) =>
+  [...element.querySelectorAll(selector)];
+
+
+/* Mengamankan teks sebelum dimasukkan ke HTML */
+const esc = value =>
+  String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+
+
+/* =========================================
+   DAFTAR IKON SVG
+========================================= */
+
+const ICONS = {
+  home: 'M3 11l9-8 9 8M5 10v10h14V10',
+
+  book: 'M4 19V5a2 2 0 012-2h14v16H6a2 2 0 000 4h14',
+
+  pack: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7',
+
+  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+
+  user: 'M12 12a4 4 0 100-8 4 4 0 000 8M4 21c0-7 16-7 16 0',
+
+  clock: 'M12 21a9 9 0 100-18 9 9 0 000 18M12 7v5l3 2',
+
+  cal: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
+
+  list: 'M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1',
+
+  flag: 'M5 22V4h13l-2 4 2 4H5',
+
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+
+  left: 'M15 5l-7 7 7 7',
+
+  right: 'M9 5l7 7-7 7',
+
+  out: 'M10 4H4v16h6M16 8l4 4-4 4M20 12H9'
+};
+
+
+/* Membuat elemen ikon SVG */
+const icon = name => `
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="${ICONS[name]}"/>
+  </svg>
+`;
+
+
+/* =========================================
+   FORMAT MATEMATIKA
+========================================= */
+
+function math(text) {
+  return esc(text).replace(/\$([^$]+)\$/g, (_, formula) => {
+
+    const symbols = {
+      times: '×',
+      div: '÷',
+      pi: 'π',
+      approx: '≈',
+      le: '≤',
+      ge: '≥',
+      neq: '≠',
+      pm: '±',
+      alpha: 'α',
+      beta: 'β',
+      theta: 'θ',
+      Delta: 'Δ',
+      sum: '∑',
+      int: '∫',
+      infty: '∞',
+      cdot: '·'
+    };
+
+    let result = formula;
+
+    for (let i = 0; i < 4; i++) {
+
+      /* Pangkat */
+      result = result.replace(
+        /\^(\{([^{}]*)\}|(\w))/g,
+        (match, value, grouped, single) =>
+          `<sup>${grouped ?? single}</sup>`
+      );
+
+      /* Indeks */
+      result = result.replace(
+        /_(\{([^{}]*)\}|(\w))/g,
+        (match, value, grouped, single) =>
+          `<sub>${grouped ?? single}</sub>`
+      );
+
+      /* Pecahan */
+      result = result.replace(
+        /\\frac\{([^{}]*)\}\{([^{}]*)\}/g,
+        '<span class="frac"><span>$1</span><span>$2</span></span>'
+      );
+
+      /* Akar */
+      result = result.replace(
+        /\\sqrt\{([^{}]*)\}/g,
+        '√<span class="sqrt">$1</span>'
+      );
+    }
+
+    /* Simbol matematika */
+    result = result.replace(
+      /\\([a-zA-Z]+)/g,
+      (match, key) => symbols[key] || match
+    );
+
+    return `<i>${result}</i>`;
+  });
+}
+
+
+/* =========================================
+   NOTIFIKASI TOAST
+========================================= */
+
+function toast(message) {
+  const notification = document.createElement('div');
+
+  notification.className = 'toast';
+  notification.textContent = message;
+
+  $('#toasts').append(notification);
+
+  setTimeout(() => {
+    notification.remove();
+  }, 3000);
+}
+
+
+/* =========================================
+   MODAL / DIALOG
+========================================= */
+
+/* Menutup modal */
+function closeModal() {
+  $('#modals').innerHTML = '';
+}
+
+
+/* Membuka modal */
+function modal(title, body, ok, onOk) {
+
+  $('#modals').innerHTML = `
+    <div class="modal-bg">
+      <div class="modal" role="dialog" aria-modal="true">
+
+        <h3>${title}</h3>
+
+        <div style="margin-top:10px">
+          ${body}
+        </div>
+
+        <div class="row">
+
+          <button class="btn" id="mNo">
+            ${ok ? 'Batal' : 'Tutup'}
+          </button>
+
+          ${
+            ok
+              ? `<button class="btn primary" id="mOk">${ok}</button>`
+              : ''
+          }
+
+        </div>
+
+      </div>
+    </div>
+  `;
+
+  $('#mNo').onclick = closeModal;
+
+  if (ok) {
+    $('#mOk').onclick = () => {
+      closeModal();
+      onOk();
+    };
+  }
+
+  $('#mNo').focus();
+}
+
+
+/* =========================================
+   FORMAT TANGGAL DAN WAKTU
+========================================= */
+
+/* Format tanggal Indonesia */
+const fdate = date =>
+  new Date(date).toLocaleDateString('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+
+
+/* Format waktu Indonesia */
+const ftime = date =>
+  new Date(date).toLocaleTimeString('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+
+
+  
+  
+      
+</script>
+
+</body>
+</html>
